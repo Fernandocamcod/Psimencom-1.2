@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psimencom Centro Psicológico</title>
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- FAVICON COMPLETO (TODOS TUS ARCHIVOS) -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/images/android-chrome-512x512.png">
+    <link rel="manifest" href="assets/images/site.webmanifest">
+
+    <!-- EmailJS SDK v3 -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+    <!-- BARRA SOCIAL FIJA -->
+    <div class="social-bar">
+        <div class="container">
+            <a href="https://www.instagram.com/psi_mencom" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/share/1ABmgGda8b" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/carlos-mateo-haro-ibarra-6aa250204" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/593984001305" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- VIDEO INTRODUCTORIO -->
+    <section class="video-section">
+        <video class="intro-video" autoplay muted loop playsinline preload="auto">
+            <source src="video-intro.mp4" type="video/mp4">
+            Tu navegador no soporta video.
+        </video>
+        <div class="video-overlay">
+            <div class="video-content">
+                <h1 class="video-title">Psimencom</h1>
+                <p class="video-subtitle">Centro Psicológico</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Header -->
+    <header class="header">
+        <img src="assets/images/logo-psimencom.png" alt="Psimencom" class="logo-img">
+        <h1 class="title-main">Psimencom</h1>
+        <p class="title-sub">Centro Psicológico</p>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#inicio" class="nav-link">INICIO</a></li>
+                <li><a href="#nosotros" class="nav-link">NOSOTROS</a></li>
+                <li><a href="#servicios" class="nav-link">SERVICIOS</a></li>
+                <li><a href="#contacto" class="nav-link">CONTACTO</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Tu espacio de bienestar emocional</p>
+            <h2 class="hero-title">
+                <span>Transformamos vidas</span>
+                <span>con ciencia y empatía</span>
+            </h2>
+            <p class="hero-desc">Centro psicológico integral con enfoque humanista, cognitivo-conductual y sistémico.</p>
+            <a href="#contacto" class="hero-btn">
+                <span>Agendar Cita</span>
+                <i class="fas fa-calendar-check"></i>
+            </a>
+            <div class="hero-social">
+                <a href="https://www.instagram.com/psi_mencom" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/1ABmgGda8b" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/in/carlos-mateo-haro-ibarra-6aa250204" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">QUIÉNES SOMOS</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <div class="about-item">
+                        <h3>Misión</h3>
+                        <p>Somos un espacio terapéutico integral, fundado sobre principios de respeto, ética profesional y compromiso con la salud emocional.</p>
+                    </div>
+                    <div class="about-item">
+                        <h3>Visión</h3>
+                        <p>Adoptamos un enfoque integrativo que articula técnicas de distintas corrientes psicológicas según las necesidades únicas de cada paciente.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="values-title">Nuestros Valores</h3>
+                    <div class="values-list">
+                        <div class="value-card"><i class="fas fa-heart"></i><h4>Empatía</h4></div>
+                        <div class="value-card"><i class="fas fa-shield-alt"></i><h4>Confidencialidad</h4></div>
+                        <div class="value-card"><i class="fas fa-handshake"></i><h4>Respeto</h4></div>
+                        <div class="value-card"><i class="fas fa-graduation-cap"></i><h4>Excelencia</h4></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">NUESTROS SERVICIOS</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="assets/images/clinica.jpg" alt="Psicología Clínica" class="service-img">
+                    <div class="service-content">
+                        <h3>Psicología Clínica</h3>
+                        <ul>
+                            <li>Evaluación Psicológica</li>
+                            <li>Psicoterapia Individual, Familiar y de Grupo</li>
+                            <li>Prevención y Tratamiento de Trastornos Mentales</li>
+                            <li>Orientación y Apoyo Emocional</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="assets/images/educativa.jpg" alt="Psicología Educativa" class="service-img">
+                    <div class="service-content">
+                        <h3>Psicología Educativa</h3>
+                        <ul>
+                            <li>Evaluación Psicopedagógica</li>
+                            <li>Orientación Vocacional</li>
+                            <li>Intervención en Dificultades de Aprendizaje</li>
+                            <li>Asesoramiento a Docentes y Padres</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="assets/images/organizacional.jpg" alt="Psicología Organizacional" class="service-img">
+                    <div class="service-content">
+                        <h3>Psicología Organizacional</h3>
+                        <ul>
+                            <li>Selección y Evaluación de Personal</li>
+                            <li>Clima y Cultura Organizacional</li>
+                            <li>Capacitación y Desarrollo Profesional</li>
+                            <li>Intervención en Conflictos Laborales y Bienestar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">AGENDA TU CITA</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Av. Principal #123, Quito</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+593 98 400 1305</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>williamfernando1981@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMULARIO -->
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label>Nombre Completo *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono *</label>
+                            <input type="text" id="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Servicio *</label>
+                        <select id="service" required>
+                            <option value="">Selecciona</option>
+                            <option value="Psicología Clínica">Psicología Clínica</option>
+                            <option value="Psicología Educativa">Psicología Educativa</option>
+                            <option value="Psicología Organizacional">Psicología Organizacional</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje *</label>
+                        <textarea id="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>Enviar Solicitud</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- MENSAJES -->
+            <div id="confirmationMessage" class="message-alert success" style="display:none;"></div>
+            <div id="errorMessage" class="message-alert error" style="display:none;">
+                <span id="errorText"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Psimencom Centro Psicológico</h3>
+                    <p>Tu bienestar emocional es nuestra prioridad.</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/psi_mencom" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1ABmgGda8b" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/in/carlos-mateo-haro-ibarra-6aa250204" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-phone"></i> +593 98 400 1305</p>
+                    <p><i class="fas fa-envelope"></i> williamfernando1981@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Psimencom Centro Psicológico. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTEGRADO (CORREGIDO) -->
+    <script>
+        // CONFIGURACIÓN EMAILJS
+        const currentConfig = {
+            PUBLIC_KEY: "svoVJvVfVFs5kcSDl",
+            SERVICE_ID: "service_g6eersq",
+            TEMPLATE_ID: "template_tcuw0sr"
+        };
+
+        let emailjsReady = false;
+
+        function getActiveConfig() {
+            try {
+                const admin = JSON.parse(localStorage.getItem('emailjsConfig') || '{}');
+                if (admin.enabled && admin.publicKey) {
+                    return { PUBLIC_KEY: admin.publicKey, SERVICE_ID: admin.serviceID, TEMPLATE_ID: admin.templateID };
+                }
+            } catch (e) {}
+            return currentConfig;
+        }
+
+        function initializeEmailJS() {
+            const config = getActiveConfig();
+            if (!config.PUBLIC_KEY) return false;
+            try {
+                emailjs.init(config.PUBLIC_KEY);
+                emailjsReady = true;
+                console.log("EmailJS inicializado");
+                return true;
+            } catch (e) {
+                console.error("Error EmailJS:", e);
+                return false;
+            }
+        }
+
+        function testConfig() {
+            const c = getActiveConfig();
+            return c.PUBLIC_KEY && c.SERVICE_ID && c.TEMPLATE_ID;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!testConfig()) { showError("Configuración incompleta"); return; }
+            setupFormHandler();
+            setupSmoothScrolling();
+            initializeEmailJS();
+        });
+
+        function setupFormHandler() {
+            const form = document.getElementById('contactForm');
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                handleFormSubmit(form);
+            });
+        }
+
+        function handleFormSubmit(form) {
+            if (!validateForm()) return;
+            if (!emailjsReady) { showError("Servicio no disponible"); return; }
+
+            const config = getActiveConfig();
+            const data = {
+                from_name: document.getElementById('name').value.trim(),
+                from_email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value.trim(),
+                date: new Date().toLocaleString('es-EC')
+            };
+
+            const btn = form.querySelector('.submit-btn');
+            const txt = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ENVIANDO...';
+            hideAllMessages();
+
+            emailjs.send(config.SERVICE_ID, config.TEMPLATE_ID, data, config.PUBLIC_KEY)
+                .then(() => {
+                    showSuccess();
+                    form.reset();
+                    mostrarWhatsApp(data);
+                })
+                .catch(err => {
+                    console.error("EmailJS Error:", err);
+                    showError("Error al enviar. Usa WhatsApp: +593 98 400 1305");
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = txt;
+                });
+        }
+
+        function mostrarWhatsApp(d) {
+            const msg = `NUEVA CITA\n\nPaciente: ${d.from_name}\nEmail: ${d.from_email}\nTel: ${d.phone}\nServicio: ${d.service}\n\n${d.message}`;
+            console.log("WhatsApp:", `https://wa.me/593984001305?text=${encodeURIComponent(msg)}`);
+        }
+
+        function validateForm() {
+            const ids = ['name','email','phone','service','message'];
+            const fields = ids.map(id => document.getElementById(id));
+            fields.forEach(f => f.style.borderColor = '');
+
+            if (!fields[0].value.trim()) return err(0, "Nombre requerido");
+            if (!fields[1].value.trim()) return err(1, "Email requerido");
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields[1].value)) return err(1, "Email inválido");
+            if (!fields[2].value.trim()) return err(2, "Teléfono requerido");
+            if (!fields[3].value) return err(3, "Selecciona servicio");
+            if (!fields[4].value.trim()) return err(4, "Mensaje requerido");
+            return true;
+
+            function err(i, msg) { fields[i].style.borderColor = '#dc2626'; showError(msg); return false; }
+        }
+
+        function showSuccess() {
+            const el = document.getElementById('confirmationMessage');
+            el.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <h4>¡Solicitud Enviada!</h4>
+                    <p>Te contactaremos en menos de 24 horas.</p>
+                    <div style="background:#e8f5e8;padding:10px;border-radius:5px;margin-top:10px;font-size:14px;">
+                        <strong>Tel:</strong> +593 98 400 1305<br>
+                        <strong>Email:</strong> williamfernando1981@gmail.com
+                    </div>
+                </div>
+            `;
+            el.style.display = 'flex';
+            el.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => el.style.display = 'none', 8000);
+        }
+
+        function showError(txt) {
+            const el = document.getElementById('errorMessage');
+            document.getElementById('errorText').textContent = txt;
+            el.style.display = 'flex';
+            el.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => el.style.display = 'none', 5000);
+        }
+
+        function hideAllMessages() {
+            ['confirmationMessage', 'errorMessage'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+        }
+
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', e => {
+                    e.preventDefault();
+                    const t = document.querySelector(a.getAttribute('href'));
+                    if (t) t.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+
+        window.checkEmailStatus = () => {
+            const c = getActiveConfig();
+            console.log("EmailJS:", { ready: emailjsReady, publicKey: c.PUBLIC_KEY, service: c.SERVICE_ID, template: c.TEMPLATE_ID });
+        };
+
+        console.log('%cPsimencom - Sistema activo', 'color: #25D366; font-weight: bold;');
+    </script>
+
+    <style>
+        .message-alert {
+            margin: 20px 0; padding: 15px; border-radius: 8px; display: flex; align-items: center; gap: 10px; font-family: Montserrat, sans-serif;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .message-alert i { font-size: 1.5em; }
+    </style>
+</body>
+</html>

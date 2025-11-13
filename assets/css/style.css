@@ -1,0 +1,387 @@
+:root {
+    --primary: #008080;
+    --primary-dark: #006666;
+    --text: #2d2d2d;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+    --accent: #a8e6cf;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--white);
+    padding-top: 70px;
+}
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+
+/* BARRA SOCIAL */
+.social-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--primary); padding: 12px 0;
+    z-index: 9999; box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    animation: slideDown 0.6s ease forwards 0.5s;
+    transform: translateY(-100%);
+}
+@keyframes slideDown { to { transform: translateY(0); } }
+.social-bar .container { display: flex; justify-content: center; gap: 1.8rem; }
+.social-link { color: white; font-size: 1.3rem; transition: all 0.3s; position: relative; }
+.social-link:hover { transform: translateY(-3px); }
+.social-link::after {
+    content: attr(data-label); position: absolute; bottom: -28px; left: 50%;
+    transform: translateX(-50%); background: #222; color: white;
+    font-size: 0.75rem; padding: 4px 8px; border-radius: 4px;
+    opacity: 0; visibility: hidden; transition: 0.3s;
+}
+.social-link:hover::after { opacity: 1; visibility: visible; }
+
+/* VIDEO SECTION - SIN LOGO */
+.video-section {
+    position: relative;
+    height: 80vh;
+    overflow: hidden;
+    background: #000;
+}
+.intro-video {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    image-rendering: -webkit-optimize-contrast;
+}
+.video-overlay {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2; padding: 1.5rem;
+}
+.video-content { 
+    text-align: center; 
+    color: white; 
+    max-width: 800px; 
+}
+.video-title { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 3.8rem; 
+    margin: 0.4rem 0; 
+    text-shadow: 0 3px 6px rgba(0,0,0,0.7); 
+    letter-spacing: 1.5px; 
+}
+.video-subtitle { 
+    font-size: 1.5rem; 
+    font-weight: 500; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6); 
+}
+
+/* HEADER */
+.header { 
+    text-align: center; 
+    padding: 1.5rem 0; 
+    background: white; 
+    border-bottom: 1px solid #eee; 
+}
+.logo-img { height: 70px; }
+.title-main { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2.5rem; 
+    color: var(--primary); 
+    margin: 0.4rem 0; 
+}
+.title-sub { font-size: 1.1rem; color: #555; }
+
+/* NAVBAR */
+.navbar { 
+    background: var(--primary); 
+    padding: 1rem 0; 
+    position: sticky; 
+    top: 58px; 
+    z-index: 1000; 
+}
+.nav-links { 
+    display: flex; 
+    justify-content: center; 
+    gap: 2.5rem; 
+    list-style: none; 
+    flex-wrap: wrap; 
+}
+.nav-link { 
+    color: white; 
+    text-decoration: none; 
+    font-weight: 600; 
+    transition: color 0.3s; 
+}
+.nav-link:hover { color: var(--accent); }
+
+/* HERO */
+.hero { 
+    background: linear-gradient(rgba(0,128,128,0.9), rgba(0,128,128,0.8)), url('../images/hero-bg.jpg') center/cover; 
+    min-height: 70vh; 
+    display: flex; 
+    align-items: center; 
+    color: white; 
+    text-align: center; 
+}
+.hero-content { max-width: 900px; margin: 0 auto; padding: 2rem; }
+.hero-title { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 3.2rem; 
+    margin: 1rem 0; 
+    line-height: 1.2; 
+}
+.hero-title span { display: block; }
+.hero-subtitle { font-size: 1.3rem; margin-bottom: 1.5rem; }
+.hero-desc { font-size: 1.1rem; margin-bottom: 2rem; }
+.hero-btn { 
+    background: white; 
+    color: var(--primary); 
+    padding: 14px 30px; 
+    border-radius: 50px; 
+    text-decoration: none; 
+    font-weight: 600; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 10px; 
+    transition: all 0.3s; 
+}
+.hero-btn:hover { background: #f0f0f0; transform: translateY(-3px); }
+.hero-social { 
+    display: flex; 
+    justify-content: center; 
+    gap: 1rem; 
+    margin-top: 2rem; 
+}
+.hero-social a { 
+    width: 48px; 
+    height: 48px; 
+    background: white; 
+    color: var(--primary); 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1.3rem; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    transition: all 0.3s; 
+}
+.hero-social a:hover { transform: translateY(-5px); }
+
+/* SECCIONES */
+.section { padding: 5rem 0; }
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-title { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2.5rem; 
+    color: var(--primary); 
+    margin-bottom: 1rem; 
+}
+.section-divider { 
+    width: 80px; 
+    height: 4px; 
+    background: var(--primary); 
+    margin: 0 auto; 
+    border-radius: 2px; 
+}
+
+/* NOSOTROS */
+.about-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 3rem; 
+    align-items: start; 
+}
+.about-item h3 { 
+    font-family: 'Playfair Display', serif; 
+    color: var(--primary); 
+    font-size: 1.8rem; 
+    margin-bottom: 1rem; 
+}
+.about-item p { color: #555; text-align: justify; }
+.values-title { color: var(--primary); margin-bottom: 1rem; }
+.values-list { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 1.5rem; 
+    margin-top: 1rem; 
+}
+.value-card { 
+    background: var(--bg-light); 
+    padding: 1.5rem; 
+    border-radius: 12px; 
+    text-align: center; 
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05); 
+}
+.value-card i { font-size: 2rem; color: var(--primary); margin-bottom: 0.8rem; }
+.value-card h4 { color: var(--primary); margin-bottom: 0.5rem; }
+
+/* SERVICIOS */
+.services-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 2rem; 
+}
+.service-card { 
+    background: white; 
+    border-radius: 15px; 
+    overflow: hidden; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1); 
+    transition: transform 0.3s; 
+}
+.service-card:hover { transform: translateY(-10px); }
+.service-img { height: 200px; object-fit: cover; width: 100%; }
+.service-content { padding: 1.8rem; }
+.service-content h3 { 
+    color: var(--primary); 
+    margin-bottom: 1rem; 
+    font-family: 'Playfair Display', serif; 
+}
+.service-content ul { padding-left: 1.2rem; color: #555; }
+.service-content li { margin: 0.5rem 0; }
+
+/* CONTACTO */
+.contact-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 3rem; 
+}
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.info-card { 
+    display: flex; 
+    align-items: flex-start; 
+    gap: 1rem; 
+    background: var(--bg-light); 
+    padding: 1.2rem; 
+    border-radius: 12px; 
+}
+.info-icon { 
+    width: 45px; 
+    height: 45px; 
+    background: rgba(0,128,128,0.1); 
+    color: var(--primary); 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1.3rem; 
+}
+.contact-form .form-group { margin-bottom: 1.2rem; }
+.contact-form label { 
+    display: block; 
+    margin-bottom: 0.5rem; 
+    font-weight: 600; 
+    color: #444; 
+}
+.contact-form input, 
+.contact-form select, 
+.contact-form textarea { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    font-size: 1rem; 
+}
+.contact-form input:focus, 
+.contact-form select:focus, 
+.contact-form textarea:focus { 
+    outline: none; 
+    border-color: var(--primary); 
+    box-shadow: 0 0 0 3px rgba(0,128,128,0.1); 
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.submit-btn { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    padding: 14px; 
+    border-radius: 50px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 8px; 
+    width: 100%; 
+    transition: all 0.3s; 
+}
+.submit-btn:hover { background: var(--primary-dark); }
+
+/* FOOTER */
+.footer { 
+    background: #222; 
+    color: white; 
+    padding: 3rem 0 1.5rem; 
+}
+.footer-grid { 
+    display: grid; 
+    grid-template-columns: 2fr 1fr; 
+    gap: 2rem; 
+    margin-bottom: 2rem; 
+}
+.footer h3, .footer h4 { color: white; margin-bottom: 1rem; }
+.footer p { color: #ccc; margin-bottom: 0.5rem; }
+.footer-social { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.footer-social a { 
+    width: 45px; 
+    height: 45px; 
+    background: var(--primary); 
+    color: white; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    transition: 0.3s; 
+}
+.footer-social a:hover { background: white; color: var(--primary); }
+.footer-bottom { 
+    text-align: center; 
+    padding-top: 1.5rem; 
+    border-top: 1px solid #444; 
+    color: #aaa; 
+    font-size: 0.9rem; 
+}
+
+/* WhatsApp */
+.whatsapp-float { 
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px; 
+    background: #25D366; 
+    color: white; 
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1.8rem; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+    z-index: 1000; 
+    transition: 0.3s; 
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.5rem; }
+    .video-section { height: 70vh; }
+    .video-title { font-size: 3.2rem; }
+    .video-subtitle { font-size: 1.3rem; }
+    .logo-img { height: 60px; }
+    .title-main { font-size: 2.2rem; }
+}
+@media (max-width: 768px) {
+    .video-title { font-size: 2.8rem; }
+    .video-subtitle { font-size: 1.2rem; }
+    .logo-img { height: 55px; }
+    .title-main { font-size: 2rem; }
+}
+@media (max-width: 480px) {
+    .video-section { height: 60vh; }
+    .video-title { font-size: 2.3rem; }
+    .video-subtitle { font-size: 1rem; }
+    .logo-img { height: 50px; }
+    .title-main { font-size: 1.8rem; }
+    .title-sub { font-size: 1rem; }
+}

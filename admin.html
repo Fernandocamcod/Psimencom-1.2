@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Centro Psicológico</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="logo-container">
+                <img src="assets/images/logo-cpe.png" alt="Logo Centro Psicológico" class="logo-img">
+                <div class="title-container">
+                    <h1 class="title-main">CENTRO PSICOLÓGICO</h1>
+                    <p class="title-sub">Panel de Administración</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-section">
+            <h2>Configuración de EmailJS</h2>
+            <p class="admin-note">
+                <strong>Importante:</strong> Para usar EmailJS, el administrador debe crear una cuenta nueva en <a href="https://www.emailjs.com/" target="_blank">emailjs.com</a> con sus propias credenciales. Obtén el Public Key, Service ID y Template ID desde tu dashboard de EmailJS y configúralos aquí. Los cambios se aplicarán automáticamente al recargar el sitio principal.
+            </p>
+            <form id="emailjsForm" class="admin-form">
+                <div class="form-group">
+                    <label for="publicKey">Public Key</label>
+                    <input type="text" id="publicKey" placeholder="Ingresa tu Public Key de EmailJS" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceID">Service ID</label>
+                    <input type="text" id="serviceID" placeholder="Ingresa tu Service ID de EmailJS" required>
+                </div>
+                <div class="form-group">
+                    <label for="templateID">Template ID</label>
+                    <input type="text" id="templateID" placeholder="Ingresa tu Template ID de EmailJS" required>
+                </div>
+                <button type="submit" class="admin-btn primary">Guardar Configuración EmailJS</button>
+            </form>
+            <div id="emailjsMessage" class="admin-message" style="display: none;"></div>
+        </section>
+
+        <section class="admin-section">
+            <h2>Edición de Contenidos Principales</h2>
+            <p class="admin-note">Edita los textos de la página principal, como Misión y Visión. Los cambios se guardarán y aplicarán automáticamente al recargar el sitio principal.</p>
+            <form id="contentForm" class="admin-form">
+                <div class="form-group">
+                    <label for="missionTitle">Título de Misión</label>
+                    <input type="text" id="missionTitle" placeholder="Ingresa el nuevo título de Misión">
+                </div>
+                <div class="form-group">
+                    <label for="missionText">Texto de Misión</label>
+                    <textarea id="missionText" rows="4" placeholder="Ingresa el nuevo texto de Misión"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="visionTitle">Título de Visión</label>
+                    <input type="text" id="visionTitle" placeholder="Ingresa el nuevo título de Visión">
+                </div>
+                <div class="form-group">
+                    <label for="visionText">Texto de Visión</label>
+                    <textarea id="visionText" rows="4" placeholder="Ingresa el nuevo texto de Visión"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="address">Dirección (en sección de Contacto)</label>
+                    <input type="text" id="address" placeholder="Ingresa la nueva dirección">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Teléfono (en sección de Contacto y Footer)</label>
+                    <input type="text" id="phone" placeholder="Ingresa el nuevo teléfono">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email (en sección de Contacto y Footer)</label>
+                    <input type="email" id="email" placeholder="Ingresa el nuevo email">
+                </div>
+                <button type="submit" class="admin-btn primary">Guardar Contenidos</button>
+            </form>
+            <div id="contentMessage" class="admin-message" style="display: none;"></div>
+        </section>
+
+        <footer class="admin-footer">
+            <p>&copy; 2024 Centro Psicológico de Especialidades - Panel de Admin</p>
+            <a href="index.html" class="admin-btn secondary">Volver al Sitio Principal</a>
+            <button id="logoutBtn" class="admin-btn secondary">Cerrar Sesión</button>
+        </footer>
+    </div>
+
+    <script>
+        // Verificar sesión al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            if (sessionStorage.getItem('adminLoggedIn') !== 'true') {
+                window.location.href = 'login.html';  // Redirigir a login si no hay sesión
+            }
+        });
+
+        // Cargar configuraciones actuales desde localStorage
+        const emailjsConfig = JSON.parse(localStorage.getItem('emailjsConfig') || '{}');
+        const contentConfig = JSON.parse(localStorage.getItem('siteContentConfig') || '{}');
+
+        document.getElementById('publicKey').value = emailjsConfig.publicKey || '';
+        document.getElementById('serviceID').value = emailjsConfig.serviceID || '';
+        document.getElementById('templateID').value = emailjsConfig.templateID || '';
+
+        document.getElementById('missionTitle').value = contentConfig.missionTitle || '';
+        document.getElementById('missionText').value = contentConfig.missionText || '';
+        document.getElementById('visionTitle').value = contentConfig.visionTitle || '';
+        document.getElementById('visionText').value = contentConfig.visionText || '';
+        document.getElementById('address').value = contentConfig.address || '';
+        document.getElementById('phone').value = contentConfig.phone || '';
+        document.getElementById('email').value = contentConfig.email || '';
+
+        // Manejar envío de configuración EmailJS
+        document.getElementById('emailjsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const publicKey = document.getElementById('publicKey').value.trim();
+            const serviceID = document.getElementById('serviceID').value.trim();
+            const templateID = document.getElementById('templateID').value.trim();
+
+            if (!publicKey || !serviceID || !templateID) {
+                showMessage('emailjsMessage', 'error', 'Todos los campos son requeridos.');
+                return;
+            }
+
+            const config = {
+                enabled: true,
+                publicKey,
+                serviceID,
+                templateID
+            };
+
+            localStorage.setItem('emailjsConfig', JSON.stringify(config));
+            showMessage('emailjsMessage', 'success', 'Configuración de EmailJS guardada. Recarga el sitio principal para aplicar los cambios.');
+        });
+
+        // Manejar envío de contenidos
+        document.getElementById('contentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const config = {
+                missionTitle: document.getElementById('missionTitle').value.trim(),
+                missionText: document.getElementById('missionText').value.trim(),
+                visionTitle: document.getElementById('visionTitle').value.trim(),
+                visionText: document.getElementById('visionText').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                email: document.getElementById('email').value.trim()
+            };
+
+            Object.keys(config).forEach(key => {
+                if (!config[key]) delete config[key];
+            });
+
+            localStorage.setItem('siteContentConfig', JSON.stringify(config));
+            showMessage('contentMessage', 'success', 'Contenidos guardados. Recarga el sitio principal para ver los cambios.');
+        });
+
+        // Manejar cerrar sesión
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            // Eliminar la sesión
+            sessionStorage.removeItem('adminLoggedIn');
+            // Redirigir al panel principal
+            window.location.href = 'index.html';
+        });
+
+        // Mostrar mensajes
+        function showMessage(elementId, type, text) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.className = `admin-message ${type}`;
+                element.textContent = text;
+                element.style.display = 'block';
+                setTimeout(() => { element.style.display = 'none'; }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
